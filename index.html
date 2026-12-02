@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charretecord: o Discord de sempre, com lives direto entre amigos</title>
+<meta name="description" content="Lives e câmeras que vão direto do seu PC para o PC dos seus amigos, nos botões de sempre do Discord. Grátis, para Windows 10 e 11.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="assets/icone-96.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Charretecord">
+<meta property="og:title" content="Charretecord">
+<meta property="og:description" content="O Discord de sempre, com lives e câmeras que vão direto do seu PC para o PC dos seus amigos.">
+<meta property="og:url" content="https://charretecord.foundrytrouxas.com.br/">
+<meta property="og:image" content="https://charretecord.foundrytrouxas.com.br/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#topo"><img src="assets/icone-96.png" alt="" width="28" height="28">Charretecord</a>
+    <nav class="links">
+      <a href="#recursos">Recursos</a>
+      <a href="#como-usar">Como usar</a>
+      <a href="#cha-chan">Cha-chan</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-sm" href="https://github.com/Augusto-ALN/charretecord-releases" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <span class="chip"><span class="dot"></span><span data-versao>Versão mais recente</span> · Windows 10 e 11</span>
+      <h1>O Discord de sempre, com <span class="grad">lives direto entre amigos</span>.</h1>
+      <p class="lead">A sua tela, o seu jogo e a sua câmera vão direto do seu PC para o PC dos seus amigos, sem passar pelos servidores do Discord. E tudo pelos mesmos botões que você já usa.</p>
+
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" data-baixar="setup" href="https://github.com/Augusto-ALN/charretecord-releases/releases/latest">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.4h7.4v7.1L3 18.5zM11.3 12.4H21V21l-9.7-1.4z"/></svg>
+          <span><b>Baixar para Windows</b><small data-info="setup">Instalador .exe</small></span>
+        </a>
+        <a class="btn btn-ghost btn-lg" data-baixar="portatil" href="https://github.com/Augusto-ALN/charretecord-releases/releases/latest">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 7h16v13H4zM4 7l2-3h12l2 3M10 4v3M14 4v3M12 11v5m-2.5-2.5L12 16l2.5-2.5"/></svg>
+          <span><b>Versão portátil</b><small data-info="portatil">.zip, sem instalar</small></span>
+        </a>
+      </div>
+
+      <div class="term" id="powershell">
+        <div class="term-bar">
+          <span class="term-title"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 4h18v16H3zm2.2 3.2 4.6 4.8-4.6 4.8h2.6l4.6-4.8L7.8 7.2zM12 15.5v1.6h6v-1.6z"/></svg>PowerShell · sem o aviso azul do Windows</span>
+          <button class="copy" data-copiar="#cmd" type="button">Copiar</button>
+        </div>
+        <pre><code id="cmd">irm https://github.com/Augusto-ALN/charretecord-releases/raw/master/instalar.ps1 | iex</code></pre>
+      </div>
+      <p class="hint">Abra o PowerShell (menu Iniciar → digite <i>PowerShell</i>), cole e aperte Enter. Ele baixa, confere e instala sozinho.</p>
+    </div>
+
+    <div class="hero-art">
+      <div class="halo"></div>
+      <img class="hero-img" src="assets/hero.webp" alt="Cha-chan, a mascote do Charretecord, de óculos escuros e com uma lanterna" width="835" height="1312">
+      <div class="bubble b1"><b>AO VIVO</b> · 1080p 60</div>
+      <div class="bubble b2">💜 3 assistindo</div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap strip-in">
+    <div><b>PC → PC</b><span>a live não passa pelo Discord</span></div>
+    <div><b>1080p · 60 fps</b><span>com o som só do jogo</span></div>
+    <div><b>Sala com senha</b><span>só o seu grupo vê</span></div>
+    <div><b>Grátis</b><span>e atualiza sozinho</span></div>
+  </div>
+</section>
+
+<section class="sec" id="recursos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Recursos</span>
+      <h2>Tudo o que você já conhece, e mais um pouco.</h2>
+      <p>É um programa separado: não mexe no Discord instalado, e os dois podem ficar abertos ao mesmo tempo.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card big">
+        <div class="ico">📡</div>
+        <h3>Lives de PC para PC</h3>
+        <p>Transmita a tela inteira, uma janela ou um jogo. A imagem vai direto para os seus amigos, a até 1080p e 60 fps, e cada live aceita até 5 espectadores (dá para mudar).</p>
+        <div class="mock">
+          <div class="mock-row"><span class="live">AO VIVO</span><b>Charrete Live</b><span class="mute">Bloodborne · 3 assistindo</span><span class="stop">Encerrar</span></div>
+          <div class="mock-tabs"><span class="on">Jogos</span><span>Telas</span><span>Aplicativos</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ico">🎮</div>
+        <h3>Os botões de sempre</h3>
+        <p>O botão de compartilhar tela e o de câmera do próprio Discord já usam o Charrete Live. Abriu um jogo na call? Ele pergunta se quer transmitir.</p>
+      </article>
+      <article class="card">
+        <div class="ico">📷</div>
+        <h3>Câmera também</h3>
+        <p>A câmera vai direto de PC para PC em 720p e aparece sozinha para quem está na chamada. Dá para ter câmera e live ao mesmo tempo.</p>
+      </article>
+      <article class="card">
+        <div class="ico">🔒</div>
+        <h3>Sala com senha</h3>
+        <p>Só quem usa o Charretecord com a mesma senha da sala vê as suas lives e a sua câmera.</p>
+      </article>
+      <article class="card">
+        <div class="ico">🤝</div>
+        <h3>Convide pela call</h3>
+        <p>Botão direito no amigo → <b>Compartilhar acesso à sala</b>. Vocês conferem o código na call e pronto, sem passar a senha por mensagem.</p>
+      </article>
+      <article class="card">
+        <div class="ico">🔊</div>
+        <h3>Soundboard sua</h3>
+        <p>Envie os seus próprios sons de até 15 segundos e toque para quem está no canal. Os arquivos ficam só no seu PC.</p>
+      </article>
+      <article class="card">
+        <div class="ico">🎚️</div>
+        <h3>Volume até 1000%</h3>
+        <p>Aquele amigo que fala baixinho? O volume de voz vai bem além dos 200% do Discord.</p>
+      </article>
+      <article class="card">
+        <div class="ico">⌨️</div>
+        <h3>Atalhos em qualquer lugar</h3>
+        <p>Ctrl + Shift + F9 abre ou fecha a live até de dentro do jogo. Também dá para usar os botões laterais do mouse.</p>
+      </article>
+      <article class="card">
+        <div class="ico">🪶</div>
+        <h3>Leve e atualizado</h3>
+        <p>Devolve memória ao Windows quando fica minimizado, segura o upload das lives para sobrar internet para a voz e se atualiza sozinho. Cada atualização é assinada e conferida antes de instalar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="como-usar">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Como usar</span>
+      <h2>Comece em 5 passos.</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>Instale</h3><p>Pelo <a href="#powershell">comando do PowerShell</a> ou pelo <a href="#topo">instalador</a>. Na primeira vez aparece uma tela de boas-vindas.</p></div></li>
+      <li><span class="n">2</span><div><h3>Entre na sua conta do Discord</h3><p>Como sempre. Seus servidores, amigos e mensagens estão todos lá.</p></div></li>
+      <li><span class="n">3</span><div><h3>Entre na sala do seu grupo</h3><p>Peça para alguém do grupo te convidar pela call, cole a senha que recebeu, ou, se for o primeiro, gere uma senha forte em <b>Configurações → Plugins → CharreteLive</b>.</p></div></li>
+      <li><span class="n">4</span><div><h3>Entre num canal de voz</h3><p>No painel "Voz conectada" aparece a linha <b>Charrete Live</b> com a bolinha verde e o mesmo <code>sala XXXX</code> em todos os PCs.</p></div></li>
+      <li><span class="n">5</span><div><h3>Transmita ou assista</h3><p>Use o botão de compartilhar tela ou de câmera do Discord. Para assistir, clique no selo <span class="live sm">AO VIVO</span> ao lado do nome de quem está transmitindo.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec chachan" id="cha-chan">
+  <div class="wrap cc-in">
+    <div class="cc-media">
+      <img src="assets/apresentacao.webp" alt="Cha-chan de óculos escuros" width="407" height="520" loading="lazy">
+    </div>
+    <div class="cc-text">
+      <span class="eyebrow">Mascote</span>
+      <h2>Conheça a Cha-chan.</h2>
+      <p>A Charrete-chan é um bichinho virtual que mora no app. Ela come hambúrguer, toma cerveja (até 3 por dia), dorme, cobra carinho e precisa de você numa call de voz pelo menos 30 minutos por dia.</p>
+      <p>Solte ela na área de trabalho e ela passeia pela tela, sobe nas janelas, senta na borda e vai junto quando você arrasta a janela. Parada, ela quase não gasta o PC.</p>
+      <p class="mute small">Dizem que ela tem um segredinho... ela gosta muito de carinho 💜</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stickers">
+      <img src="assets/acenando.webp" alt="Cha-chan acenando" loading="lazy">
+      <img src="assets/hamburguer.webp" alt="Cha-chan comendo hambúrguer" loading="lazy">
+      <img src="assets/cerveja.webp" alt="Cha-chan com cerveja" loading="lazy">
+      <img src="assets/rindo.webp" alt="Cha-chan rindo" loading="lazy">
+      <img src="assets/brava.webp" alt="Cha-chan brava" loading="lazy">
+      <img src="assets/coracao.webp" alt="Cha-chan com coração" loading="lazy">
+      <img src="assets/musica.webp" alt="Cha-chan ouvindo música" loading="lazy">
+      <img src="assets/dormindo.webp" alt="Cha-chan dormindo" loading="lazy">
+    </div>
+  </div>
+  <div class="trilha" aria-hidden="true"><div class="andando"></div></div>
+</section>
+
+<section class="sec" id="duvidas">
+  <div class="wrap narrow">
+    <div class="sec-head">
+      <span class="eyebrow">Dúvidas</span>
+      <h2>Perguntas frequentes.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>O que eu preciso para usar?</summary>
+        <p>Windows 10 22H2 ou mais novo (ou Windows 11) e uma conta do Discord. Para ver as lives e a câmera de alguém, os dois precisam usar o Charretecord com a mesma senha de sala.</p>
+      </details>
+      <details>
+        <summary>Instalador ou portátil?</summary>
+        <p>O <b>instalador</b> funciona como um programa normal, com atalho no menu Iniciar. O <b>portátil</b> é um .zip: extraia numa pasta e abra o <code>charretecord.exe</code>. Os dados ficam na pasta <code>Data</code>, ao lado dele.</p>
+      </details>
+      <details>
+        <summary>Apareceu uma tela azul do Windows ao abrir o arquivo.</summary>
+        <p>É o SmartScreen: o app não tem uma assinatura digital paga, então o Windows desconfia. Clique em <b>Mais informações → Executar assim mesmo</b>. Instalando pelo <a href="#powershell">comando do PowerShell</a> esse aviso não aparece. No .zip, antes de extrair, clique com o botão direito → <b>Propriedades</b> → marque <b>Desbloquear</b>.</p>
+      </details>
+      <details>
+        <summary>Preciso desinstalar o Discord?</summary>
+        <p>Não. O Charretecord é um programa separado e não mexe no Discord instalado. Os dois podem ficar abertos ao mesmo tempo.</p>
+      </details>
+      <details>
+        <summary>Quem usa o Discord normal consegue me ver?</summary>
+        <p>Na voz e no chat, sim: tudo isso continua sendo do Discord. Já as lives e a câmera do Charrete Live só aparecem para quem usa o Charretecord com a mesma senha da sala.</p>
+      </details>
+      <details>
+        <summary>Como ficam as atualizações?</summary>
+        <p>Elas chegam sozinhas pelo app (botão ⟳ na barra do topo). Cada versão é assinada, e o app confere o arquivo antes de instalar.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="glow g3"></div>
+  <div class="wrap final-in">
+    <img src="assets/apontando.webp" alt="Cha-chan rindo e apontando" width="280" loading="lazy">
+    <div>
+      <h2>Bora pra call?</h2>
+      <p>Baixe, entre na sala do seu grupo e abra a primeira live.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" data-baixar="setup" href="https://github.com/Augusto-ALN/charretecord-releases/releases/latest"><span><b>Baixar para Windows</b><small data-info="setup">Instalador .exe</small></span></a>
+        <a class="btn btn-ghost btn-lg" href="#powershell">Instalar pelo PowerShell</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span><img src="assets/icone-96.png" alt="" width="20" height="20"> Charretecord · <span data-versao>Windows 10 e 11</span></span>
+    <span class="links">
+      <a href="https://github.com/Augusto-ALN/charretecord-releases#readme" target="_blank" rel="noopener">Guia completo</a>
+      <a href="https://github.com/Augusto-ALN/charretecord-releases/blob/master/NOVIDADES.md" target="_blank" rel="noopener">Novidades</a>
+      <a href="https://github.com/Augusto-ALN/charretecord-releases/releases" target="_blank" rel="noopener">Todas as versões</a>
+    </span>
+    <span class="mute small">O Charretecord não é afiliado ao Discord.</span>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
