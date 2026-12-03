@@ -62,6 +62,12 @@ $$("[data-baixar]").forEach(a => a.addEventListener("click", () => {
     else if (a.href.includes("/releases/download/")) toast("O download começou. Se aparecer a tela azul do Windows, clique em Mais informações → Executar assim mesmo.");
 }));
 
+// no Linux, o botão de destaque é o do Linux
+if (isLinux) {
+    $$("[data-baixar=setup]").forEach(a => a.classList.replace("btn-primary", "btn-ghost"));
+    $$("[data-linux-cta]").forEach(a => a.classList.replace("btn-ghost", "btn-primary"));
+}
+
 // Linux: o aviso das diferenças aparece antes de cada download
 const aviso = document.querySelector("#aviso-linux");
 let pedido = null;
