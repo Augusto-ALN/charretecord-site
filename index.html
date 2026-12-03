@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Charretecord: o Discord de sempre, com lives direto entre amigos</title>
-<meta name="description" content="Lives e câmeras que vão direto do seu PC para o PC dos seus amigos, nos botões de sempre do Discord. Grátis, para Windows 10 e 11.">
+<meta name="description" content="Lives e câmeras que vão direto do seu PC para o PC dos seus amigos, nos botões de sempre do Discord. Grátis, para Windows 10 e 11 e Linux.">
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" href="assets/icone-96.png">
 <meta property="og:type" content="website">
@@ -26,6 +26,7 @@
       <a href="#recursos">Recursos</a>
       <a href="#como-usar">Como usar</a>
       <a href="#cha-chan">Cha-chan</a>
+      <a href="#linux">Linux</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="btn btn-sm" href="https://github.com/Augusto-ALN/charretecord-releases" target="_blank" rel="noopener">
@@ -41,7 +42,7 @@
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="wrap hero-in">
     <div class="hero-text">
-      <span class="chip"><span class="dot"></span><span data-versao>Versão mais recente</span> · Windows 10 e 11</span>
+      <span class="chip"><span class="dot"></span><span data-versao>Versão mais recente</span> · Windows e Linux</span>
       <h1>O Discord de sempre, com <span class="grad">lives direto entre amigos</span>.</h1>
       <p class="lead">A sua tela, o seu jogo e a sua câmera vão direto do seu PC para o PC dos seus amigos, sem passar pelos servidores do Discord. E tudo pelos mesmos botões que você já usa.</p>
 
@@ -64,6 +65,7 @@
         <pre><code id="cmd">irm https://github.com/Augusto-ALN/charretecord-releases/raw/master/instalar.ps1 | iex</code></pre>
       </div>
       <p class="hint">Abra o PowerShell (menu Iniciar → digite <i>PowerShell</i>), cole e aperte Enter. Ele baixa, confere e instala sozinho.</p>
+      <p class="alt-os">Usa Linux? <a href="#linux">AppImage, .deb (Ubuntu) e .pacman (Arch)</a></p>
     </div>
 
     <div class="hero-art">
@@ -190,6 +192,55 @@
   <div class="trilha" aria-hidden="true"><div class="andando"></div></div>
 </section>
 
+<section class="sec" id="linux">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Linux</span>
+      <h2>Também no Linux.</h2>
+      <p>Para PCs de 64 bits (x64). Antes de baixar, veja o que muda em relação ao Windows.</p>
+      <p class="nao-testado"><b>Ainda não testada num Linux de verdade.</b> Ela só foi aberta num ambiente de teste (WSL, o Linux dentro do Windows). Pode ter problemas que não aparecem no Windows.</p>
+    </div>
+    <div class="linux-grid">
+      <button class="btn btn-primary btn-lg" data-linux="AppImage" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 17v3h16v-3"/></svg>
+        <span><b>AppImage</b><small data-info="AppImage">qualquer distro, sem instalar</small></span>
+      </button>
+      <button class="btn btn-ghost btn-lg" data-linux="deb" type="button">
+        <span><b>.deb</b><small data-info="deb">Ubuntu, Debian, Mint, Pop!_OS</small></span>
+      </button>
+      <button class="btn btn-ghost btn-lg" data-linux="pacman" type="button">
+        <span><b>.pacman</b><small data-info="pacman">Arch, EndeavourOS, Manjaro</small></span>
+      </button>
+    </div>
+    <div class="linux-how">
+      <p><b>AppImage:</b> dê permissão de execução (<code>chmod +x Charretecord-Linux-*.AppImage</code>) e abra. Em algumas distros falta o FUSE 2 (<code>sudo apt install libfuse2t64</code> no Ubuntu 24.04 ou mais novo).</p>
+      <p><b>.deb:</b> <code>sudo apt install ./Charretecord-Linux-*.deb</code> · <b>.pacman:</b> <code>sudo pacman -U Charretecord-Linux-*.pacman</code></p>
+      <p>As atualizações chegam pelo app, como no Windows. No .deb e no .pacman o sistema pede a sua senha para instalar.</p>
+    </div>
+  </div>
+</section>
+
+<dialog class="aviso" id="aviso-linux">
+  <form method="dialog">
+    <h3>Antes de baixar: o Charretecord no Linux</h3>
+    <p class="nao-testado"><b>Esta versão ainda não foi testada num Linux de verdade</b> (Ubuntu, Arch ou outra distro). Ela só foi aberta num ambiente de teste (WSL, o Linux dentro do Windows). Pode abrir com problemas ou nem abrir.</p>
+    <p>Ela foi feita para ter as lives, a câmera, a voz e a Cha-chan como no Windows. O que muda:</p>
+    <ul>
+      <li><b>Wayland:</b> o app abre pelo XWayland. Assim a Cha-chan anda pela tela e os jogos são detectados, mas ela só enxerga janelas do X11/XWayland. A maioria dos jogos (Steam/Proton, Wine) roda assim.</li>
+      <li><b>Live no Wayland:</b> a tela ou janela é escolhida no seletor do próprio sistema, a cada live.</li>
+      <li><b>Som da live:</b> precisa do PipeWire (o padrão no Ubuntu 22.10 ou mais novo e no Arch).</li>
+      <li><b>Atalhos globais:</b> funcionam nos jogos e nas janelas do X11. Para valerem em qualquer janela do Wayland e com os botões laterais do mouse, o seu usuário precisa estar no grupo <code>input</code>.</li>
+      <li><b>Cha-chan rindo da sua morte no Bloodborne:</b> experimental, só com o jogo numa janela do X11/XWayland.</li>
+      <li><b>Só no Windows:</b> prioridade da placa de vídeo durante a live e devolução de memória com o app minimizado.</li>
+      <li>Encontrou um problema? Abra uma issue no GitHub contando a distro e o que aconteceu.</li>
+    </ul>
+    <div class="aviso-acoes">
+      <button class="btn btn-ghost" value="cancelar">Cancelar</button>
+      <button class="btn btn-primary" value="baixar">Entendi, baixar</button>
+    </div>
+  </form>
+</dialog>
+
 <section class="sec" id="duvidas">
   <div class="wrap narrow">
     <div class="sec-head">
@@ -199,7 +250,7 @@
     <div class="faq">
       <details>
         <summary>O que eu preciso para usar?</summary>
-        <p>Windows 10 22H2 ou mais novo (ou Windows 11) e uma conta do Discord. Para ver as lives e a câmera de alguém, os dois precisam usar o Charretecord com a mesma senha de sala.</p>
+        <p>Windows 10 22H2 ou mais novo (ou Windows 11), ou Linux de 64 bits (veja a <a href="#linux">versão Linux</a>), e uma conta do Discord. Para ver as lives e a câmera de alguém, os dois precisam usar o Charretecord com a mesma senha de sala.</p>
       </details>
       <details>
         <summary>Instalador ou portátil?</summary>
@@ -244,7 +295,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span><img src="assets/icone-96.png" alt="" width="20" height="20"> Charretecord · <span data-versao>Windows 10 e 11</span></span>
+    <span><img src="assets/icone-96.png" alt="" width="20" height="20"> Charretecord · <span data-versao>Windows e Linux</span></span>
     <span class="links">
       <a href="https://github.com/Augusto-ALN/charretecord-releases#readme" target="_blank" rel="noopener">Guia completo</a>
       <a href="https://github.com/Augusto-ALN/charretecord-releases/blob/master/NOVIDADES.md" target="_blank" rel="noopener">Novidades</a>

@@ -1,12 +1,24 @@
 const REPO = "Augusto-ALN/charretecord-releases";
 const PATTERNS = {
     setup: /^Charretecord-Setup-[\d.]+\.exe$/,
-    portatil: /^Charretecord-Portatil-[\d.]+\.zip$/
+    portatil: /^Charretecord-Portatil-[\d.]+\.zip$/,
+    AppImage: /^Charretecord-Linux-[\d.]+\.AppImage$/,
+    deb: /^Charretecord-Linux-[\d.]+\.deb$/,
+    pacman: /^Charretecord-Linux-[\d.]+\.pacman$/
 };
+const LABELS = {
+    setup: "Instalador .exe",
+    portatil: ".zip, sem instalar",
+    AppImage: "qualquer distro, sem instalar",
+    deb: "Ubuntu, Debian, Mint, Pop!_OS",
+    pacman: "Arch, EndeavourOS, Manjaro"
+};
+const linuxUrls = {};
 
 const $$ = sel => document.querySelectorAll(sel);
 const mb = bytes => `${Math.round(bytes / 1048576)} MB`;
 const isWindows = /Windows/i.test(navigator.userAgent) && !/Windows Phone/i.test(navigator.userAgent);
+const isLinux = /Linux|X11/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
 
 let toastTimer;
 function toast(text) {
@@ -39,15 +51,34 @@ async function setupDownloads() {
         const asset = rel.assets.find(a => re.test(a.name));
         if (!asset) continue;
         $$(`[data-baixar="${kind}"]`).forEach(a => a.href = asset.browser_download_url);
-        const label = kind === "setup" ? "Instalador .exe" : ".zip, sem instalar";
-        $$(`[data-info="${kind}"]`).forEach(el => el.textContent = `${label} · ${mb(asset.size)}`);
+        if (kind !== "setup" && kind !== "portatil") linuxUrls[kind] = asset.browser_download_url;
+        $$(`[data-info="${kind}"]`).forEach(el => el.textContent = `${LABELS[kind]} · ${mb(asset.size)}`);
     }
 }
 
 $$("[data-baixar]").forEach(a => a.addEventListener("click", () => {
-    if (!isWindows) toast("O Charretecord é para Windows 10 e 11. Baixe pelo PC.");
+    if (isLinux) toast("Esse é o de Windows. A versão Linux fica mais abaixo, em Linux.");
+    else if (!isWindows) toast("O Charretecord é para Windows 10 e 11 e Linux. Baixe pelo PC.");
     else if (a.href.includes("/releases/download/")) toast("O download começou. Se aparecer a tela azul do Windows, clique em Mais informações → Executar assim mesmo.");
 }));
+
+// Linux: o aviso das diferenças aparece antes de cada download
+const aviso = document.querySelector("#aviso-linux");
+let pedido = null;
+$$("[data-linux]").forEach(btn => btn.addEventListener("click", () => {
+    pedido = btn.dataset.linux;
+    aviso.returnValue = "";
+    aviso.showModal();
+}));
+aviso.addEventListener("close", () => {
+    if (aviso.returnValue !== "baixar" || !pedido) return;
+    const url = linuxUrls[pedido];
+    if (url) {
+        location.href = url;
+        toast("O download começou.");
+    } else open(`https://github.com/${REPO}/releases/latest`, "_blank", "noopener");
+    pedido = null;
+});
 
 $$("[data-copiar]").forEach(btn => btn.addEventListener("click", async () => {
     const text = document.querySelector(btn.dataset.copiar).textContent.trim();
