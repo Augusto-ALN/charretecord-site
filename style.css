@@ -327,3 +327,13 @@ h1 {
 @media (max-width: 640px) { .linux-grid { grid-template-columns: 1fr; } }
 .nao-testado { margin-top: 14px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(242, 184, 75, .45); background: rgba(242, 184, 75, .1); color: #f6d48f !important; font-size: .93rem; }
 .nao-testado b { color: #f2b84b; }
+
+/* Android */
+.android-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 900px; margin: 0 auto; }
+.android-card { padding: 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 14px; align-content: start; }
+.android-card .btn { justify-content: center; cursor: pointer; font: inherit; color: inherit; }
+.android-card h3 { font-size: 1.1rem; }
+.android-card p { color: var(--mute); font-size: .93rem; }
+.android-card.play { border-color: rgba(183, 156, 255, .3); }
+.android-how { color: var(--mute); font-size: .92rem; display: grid; gap: 6px; padding-left: 20px; }
+@media (max-width: 760px) { .android-grid { grid-template-columns: 1fr; } }

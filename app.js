@@ -4,21 +4,24 @@ const PATTERNS = {
     portatil: /^Charretecord-Portatil-[\d.]+\.zip$/,
     AppImage: /^Charretecord-Linux-[\d.]+\.AppImage$/,
     deb: /^Charretecord-Linux-[\d.]+\.deb$/,
-    pacman: /^Charretecord-Linux-[\d.]+\.pacman$/
+    pacman: /^Charretecord-Linux-[\d.]+\.pacman$/,
+    apk: /^Charretecord-Android-[\d.]+\.apk$/
 };
 const LABELS = {
     setup: "Instalador .exe",
     portatil: ".zip, sem instalar",
     AppImage: "qualquer distro, sem instalar",
     deb: "Ubuntu, Debian, Mint, Pop!_OS",
-    pacman: "Arch, EndeavourOS, Manjaro"
+    pacman: "Arch, EndeavourOS, Manjaro",
+    apk: "Android 8 ou mais novo"
 };
-const linuxUrls = {};
+const downloadUrls = {};
 
 const $$ = sel => document.querySelectorAll(sel);
 const mb = bytes => `${Math.round(bytes / 1048576)} MB`;
 const isWindows = /Windows/i.test(navigator.userAgent) && !/Windows Phone/i.test(navigator.userAgent);
-const isLinux = /Linux|X11/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
+const isAndroid = /Android/i.test(navigator.userAgent);
+const isLinux = /Linux|X11/i.test(navigator.userAgent) && !isAndroid;
 
 let toastTimer;
 function toast(text) {
@@ -51,40 +54,45 @@ async function setupDownloads() {
         const asset = rel.assets.find(a => re.test(a.name));
         if (!asset) continue;
         $$(`[data-baixar="${kind}"]`).forEach(a => a.href = asset.browser_download_url);
-        if (kind !== "setup" && kind !== "portatil") linuxUrls[kind] = asset.browser_download_url;
+        if (kind !== "setup" && kind !== "portatil") downloadUrls[kind] = asset.browser_download_url;
         $$(`[data-info="${kind}"]`).forEach(el => el.textContent = `${LABELS[kind]} · ${mb(asset.size)}`);
     }
 }
 
 $$("[data-baixar]").forEach(a => a.addEventListener("click", () => {
     if (isLinux) toast("Esse é o de Windows. A versão Linux fica mais abaixo, em Linux.");
-    else if (!isWindows) toast("O Charretecord é para Windows 10 e 11 e Linux. Baixe pelo PC.");
+    else if (isAndroid) toast("Esse é o de Windows. A versão do celular fica mais abaixo, em Android.");
+    else if (!isWindows) toast("O Charretecord é para Windows 10 e 11, Linux e Android.");
     else if (a.href.includes("/releases/download/")) toast("O download começou. Se aparecer a tela azul do Windows, clique em Mais informações → Executar assim mesmo.");
 }));
 
-// no Linux, o botão de destaque é o do Linux
-if (isLinux) {
+// no Linux e no celular, o botão de destaque é o deles
+if (isLinux || isAndroid) {
     $$("[data-baixar=setup]").forEach(a => a.classList.replace("btn-primary", "btn-ghost"));
-    $$("[data-linux-cta]").forEach(a => a.classList.replace("btn-ghost", "btn-primary"));
+    $$(isLinux ? "[data-linux-cta]" : "[data-android-cta]").forEach(a => a.classList.replace("btn-ghost", "btn-primary"));
 }
 
-// Linux: o aviso das diferenças aparece antes de cada download
-const aviso = document.querySelector("#aviso-linux");
+// Linux e Android: o aviso das diferenças aparece antes de cada download
 let pedido = null;
-$$("[data-linux]").forEach(btn => btn.addEventListener("click", () => {
-    pedido = btn.dataset.linux;
-    aviso.returnValue = "";
-    aviso.showModal();
-}));
-aviso.addEventListener("close", () => {
-    if (aviso.returnValue !== "baixar" || !pedido) return;
-    const url = linuxUrls[pedido];
+function avisoAntes(dialog, kind) {
+    pedido = kind;
+    dialog.returnValue = "";
+    dialog.showModal();
+}
+for (const dialog of $$("#aviso-linux, #aviso-android")) dialog.addEventListener("close", () => {
+    if (dialog.returnValue !== "baixar" || !pedido) return;
+    const url = downloadUrls[pedido];
     if (url) {
         location.href = url;
-        toast("O download começou.");
+        toast(pedido === "apk" ? "O download começou. Abra o arquivo baixado para instalar." : "O download começou.");
     } else open(`https://github.com/${REPO}/releases/latest`, "_blank", "noopener");
     pedido = null;
 });
+$$("[data-linux]").forEach(btn => btn.addEventListener("click", () => avisoAntes(document.querySelector("#aviso-linux"), btn.dataset.linux)));
+$$("[data-android]").forEach(btn => btn.addEventListener("click", () => {
+    if (!isAndroid) toast("Baixe pelo navegador do celular para instalar direto nele.");
+    avisoAntes(document.querySelector("#aviso-android"), "apk");
+}));
 
 $$("[data-copiar]").forEach(btn => btn.addEventListener("click", async () => {
     const text = document.querySelector(btn.dataset.copiar).textContent.trim();
