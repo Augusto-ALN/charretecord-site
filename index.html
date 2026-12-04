@@ -65,6 +65,7 @@
           <span><b>Versão portátil</b><small data-info="portatil">.zip, sem instalar</small></span>
         </a>
       </div>
+      <p class="maiores"><span class="selo-18">18+</span> O Charretecord é <b>somente para maiores de 18 anos</b>.</p>
 
       <div class="term" id="powershell">
         <div class="term-bar">
@@ -248,6 +249,18 @@
   </div>
 </section>
 
+<dialog class="aviso" id="aviso-idade">
+  <form method="dialog">
+    <h3><span class="selo-18">18+</span> Somente para maiores de 18 anos</h3>
+    <p>O Charretecord é destinado somente a maiores de 18 anos. Para baixar, confirme a sua idade.</p>
+    <label class="check-18"><input type="checkbox" id="idade-ok"> Declaro que tenho 18 anos ou mais.</label>
+    <div class="aviso-acoes">
+      <button class="btn btn-ghost" value="cancelar">Cancelar</button>
+      <button class="btn btn-primary" value="ok" id="idade-continuar" disabled>Continuar</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog class="aviso" id="aviso-linux">
   <form method="dialog">
     <h3>Antes de baixar: o Charretecord no Linux (experimental)</h3>
@@ -383,7 +396,7 @@
       <a href="https://github.com/Augusto-ALN/charretecord-releases/blob/master/NOVIDADES.md" target="_blank" rel="noopener">Novidades</a>
       <a href="https://github.com/Augusto-ALN/charretecord-releases/releases" target="_blank" rel="noopener">Todas as versões</a>
     </span>
-    <span class="mute small">O Charretecord não é afiliado ao Discord.</span>
+    <span class="mute small">Somente para maiores de 18 anos. O Charretecord não é afiliado ao Discord.</span>
   </div>
 </footer>
 

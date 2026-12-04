@@ -59,7 +59,36 @@ async function setupDownloads() {
     }
 }
 
-$$("[data-baixar]").forEach(a => a.addEventListener("click", () => {
+// somente maiores de 18: antes do primeiro download da visita, a pessoa confirma a idade
+const dialogIdade = document.querySelector("#aviso-idade");
+const checkIdade = document.querySelector("#idade-ok");
+const continuarIdade = document.querySelector("#idade-continuar");
+const maior = () => sessionStorage.getItem("maior18") === "1";
+let depoisDaIdade = null;
+function confirmarIdade(then) {
+    if (maior()) return then();
+    depoisDaIdade = then;
+    checkIdade.checked = false;
+    continuarIdade.disabled = true;
+    dialogIdade.showModal();
+}
+checkIdade.addEventListener("change", () => continuarIdade.disabled = !checkIdade.checked);
+// ainda dentro do clique, para o navegador tratar o download como pedido pela pessoa
+continuarIdade.addEventListener("click", e => {
+    e.preventDefault();
+    if (!checkIdade.checked) return;
+    const then = depoisDaIdade;
+    depoisDaIdade = null;
+    sessionStorage.setItem("maior18", "1");
+    dialogIdade.close();
+    then?.();
+});
+
+$$("[data-baixar]").forEach(a => a.addEventListener("click", e => {
+    if (!maior()) {
+        e.preventDefault();
+        return confirmarIdade(() => a.click());
+    }
     if (isLinux) toast("Esse é o de Windows. A versão Linux fica mais abaixo, em Linux.");
     else if (isAndroid) toast("Esse é o de Windows. A versão do celular fica mais abaixo, em Android.");
     else if (!isWindows) toast("O Charretecord é para Windows 10 e 11, Linux e Android.");
@@ -88,13 +117,13 @@ for (const dialog of $$("#aviso-linux, #aviso-android")) dialog.addEventListener
     } else open(`https://github.com/${REPO}/releases/latest`, "_blank", "noopener");
     pedido = null;
 });
-$$("[data-linux]").forEach(btn => btn.addEventListener("click", () => avisoAntes(document.querySelector("#aviso-linux"), btn.dataset.linux)));
-$$("[data-android]").forEach(btn => btn.addEventListener("click", () => {
+$$("[data-linux]").forEach(btn => btn.addEventListener("click", () => confirmarIdade(() => avisoAntes(document.querySelector("#aviso-linux"), btn.dataset.linux))));
+$$("[data-android]").forEach(btn => btn.addEventListener("click", () => confirmarIdade(() => {
     if (!isAndroid) toast("Baixe pelo navegador do celular para instalar direto nele.");
     avisoAntes(document.querySelector("#aviso-android"), "apk");
-}));
+})));
 
-$$("[data-copiar]").forEach(btn => btn.addEventListener("click", async () => {
+$$("[data-copiar]").forEach(btn => btn.addEventListener("click", () => confirmarIdade(async () => {
     const text = document.querySelector(btn.dataset.copiar).textContent.trim();
     try {
         await navigator.clipboard.writeText(text);
@@ -108,7 +137,7 @@ $$("[data-copiar]").forEach(btn => btn.addEventListener("click", async () => {
     btn.textContent = "Copiado!";
     btn.classList.add("ok");
     setTimeout(() => { btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 2000);
-}));
+})));
 
 const nav = document.querySelector(".nav");
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
