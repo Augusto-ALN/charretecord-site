@@ -32,9 +32,10 @@ function toast(text) {
     toastTimer = setTimeout(() => el.classList.remove("show"), 4500);
 }
 
-// latest.json is refreshed on the server from the GitHub API, which spares visitors its rate limit
+// latest.json is refreshed on the server from the GitHub API, which spares visitors its rate limit.
+// O ?t= muda a cada 5 minutos: o CDN segura o arquivo por mais tempo que o max-age
 async function latestRelease() {
-    for (const url of ["latest.json", `https://api.github.com/repos/${REPO}/releases/latest`]) {
+    for (const url of [`latest.json?t=${Math.floor(Date.now() / 300000)}`, `https://api.github.com/repos/${REPO}/releases/latest`]) {
         try {
             const res = await fetch(url, { cache: "no-cache" });
             if (res.ok) return await res.json();
