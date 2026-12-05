@@ -208,6 +208,22 @@ h1 {
 }
 .steps p { color: var(--mute); margin-top: 4px; }
 
+/* vídeos */
+.clipes { display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: start; }
+.clipes-lista { display: flex; flex-direction: column; gap: 6px; }
+.clipes-lista button {
+  display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; text-align: left;
+  font: inherit; font-weight: 600; font-size: .95rem; color: var(--mute); background: transparent; border: 1px solid transparent; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.clipes-lista button span { width: 1.4em; text-align: center; }
+.clipes-lista button:hover { color: var(--text); background: var(--card); }
+.clipes-lista button[aria-selected="true"] { color: var(--text); background: rgba(183, 156, 255, .12); border-color: rgba(183, 156, 255, .3); }
+.clipes-tela { margin: 0; min-width: 0; }
+.clipes-tela img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r); border: 1px solid var(--line); background: var(--bg2); box-shadow: 0 30px 80px -30px rgba(124, 58, 237, .55); }
+.clipes-tela figcaption { color: var(--mute); margin-top: 14px; font-size: .98rem; }
+.clipes-tela figcaption b { color: var(--text); }
+
 /* cha-chan */
 .chachan { overflow: hidden; padding-bottom: 0; }
 .chachan::before {
@@ -286,6 +302,9 @@ h1 {
   .hero-in, .cc-in { grid-template-columns: 1fr; }
   .hero-art { order: -1; width: min(300px, 70%); }
   .bento { grid-template-columns: repeat(2, 1fr); }
+  .clipes { grid-template-columns: 1fr; }
+  .clipes-lista { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .clipes-lista button { flex: none; }
   .nav .links { display: none; }
   .nav-in .btn-sm { margin-left: auto; }
   .final-in { flex-direction: column; text-align: center; }

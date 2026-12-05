@@ -154,4 +154,13 @@ $$(".sec-head, .card, .steps li, .cc-media, .cc-text, .faq details, .final-in").
     io.observe(el);
 });
 
+// vídeos: troca o trecho mostrado (só o escolhido é baixado)
+const clipe = document.getElementById("clipe"), legenda = document.getElementById("clipe-legenda");
+$$(".clipes-lista button").forEach(b => b.addEventListener("click", () => {
+    $$(".clipes-lista button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    clipe.src = `assets/clipes/${b.dataset.clipe}.webp`;
+    clipe.alt = "Vídeo: " + b.lastChild.textContent.trim();
+    legenda.innerHTML = b.dataset.legenda;
+}));
+
 setupDownloads();
